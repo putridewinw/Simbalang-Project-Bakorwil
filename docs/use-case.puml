@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Sekretaris" as S
+actor "Kepala Sub Bagian" as K
+actor "Staf" as T
+rectangle "Sistem SIMBALANG" {
+  usecase "Login / Logout" as U1
+  usecase "Lihat Dashboard sesuai peran" as U2
+  usecase "Monitoring Pekerjaan" as U3
+  usecase "Lihat Prioritas Pekerjaan" as U4
+  usecase "Update Progres Pekerjaan" as U5
+  usecase "Tambah Pekerjaan / Tugas Tambahan" as U6
+  usecase "Tetapkan Kolaborasi Antar Unit" as U7
+  usecase "Lihat Beban Kerja Pegawai" as U8
+  usecase "Lihat Data Pegawai" as U9
+  usecase "Lihat Rekap Bulanan" as U10
+  usecase "Unduh CSV / Cetak Rekap" as U11
+  usecase "Filter Rekap per Unit" as U12
+}
+S --> U1
+S --> U2
+S --> U3
+S --> U4
+S --> U5
+S --> U6
+S --> U8
+S --> U9
+S --> U10
+S --> U12
+K --> U1
+K --> U2
+K --> U3
+K --> U4
+K --> U5
+K --> U6
+K --> U8
+K --> U9
+K --> U10
+T --> U1
+T --> U2
+T --> U3
+T --> U4
+T --> U5
+T --> U10
+U2 ..> U1 : <<include>>
+U7 ..> U6 : <<extend>>
+U11 ..> U10 : <<extend>>
+U12 ..> U10 : <<extend>>
+@enduml

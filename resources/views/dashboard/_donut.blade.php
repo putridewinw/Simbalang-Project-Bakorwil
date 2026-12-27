@@ -1,0 +1,3 @@
+@php $p=0;$seg=[];foreach(['Selesai'=>'#24A77A','Berjalan'=>'#1675D1','Belum'=>'#94a3b8','Terlambat'=>'#E94B4B'] as $k=>$c){$v=$stat['Total']?round($stat[$k]/$stat['Total']*100):0;$seg[]="$c $p% ".($p+$v).'%';$p+=$v;}$seg[]="#e2e8f0 $p% 100%"; @endphp
+<div class="card"><h3>Persentase Penyelesaian</h3><div class="dn" style="background:conic-gradient({{ implode(',',$seg) }})"><b>{{ $persen }}%</b></div>
+<div class="lgd">@foreach(['Selesai'=>'#24A77A','Berjalan'=>'#1675D1','Belum'=>'#94a3b8','Terlambat'=>'#E94B4B'] as $k=>$c)<span><i style="background:{{ $c }}"></i>{{ $k }} {{ $stat[$k] }}</span>@endforeach</div></div>
